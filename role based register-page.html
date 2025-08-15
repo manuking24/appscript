@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Role Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-purple-50 to-pink-100">
+    <div class="flex items-center justify-center min-h-screen p-4">
+        <div class="max-w-md w-full bg-white rounded-xl shadow-2xl p-8">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <div class="mx-auto w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center mb-4">
+                    <i class="fas fa-user-plus text-white text-xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900">Create Account</h2>
+                <p class="text-gray-600 mt-2">Join our community today</p>
+            </div>
+
+            <!-- Registration Form -->
+            <form id="registerForm" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-user text-gray-400"></i>
+                        </div>
+                        <input type="text" id="name" required 
+                               class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition duration-200"
+                               placeholder="Enter your full name">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-envelope text-gray-400"></i>
+                        </div>
+                        <input type="email" id="email" required 
+                               class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition duration-200"
+                               placeholder="Enter your email">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-lock text-gray-400"></i>
+                        </div>
+                        <input type="password" id="password" required 
+                               class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition duration-200"
+                               placeholder="Create a password">
+                    </div>
+                    <div class="mt-2">
+                        <div class="flex space-x-1">
+                            <div id="strength-bar-1" class="h-1 w-full bg-gray-200 rounded"></div>
+                            <div id="strength-bar-2" class="h-1 w-full bg-gray-200 rounded"></div>
+                            <div id="strength-bar-3" class="h-1 w-full bg-gray-200 rounded"></div>
+                            <div id="strength-bar-4" class="h-1 w-full bg-gray-200 rounded"></div>
+                        </div>
+                        <p id="password-strength" class="text-xs mt-1 text-gray-500">Password strength will appear here</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-lock text-gray-400"></i>
+                        </div>
+                        <input type="password" id="confirmPassword" required 
+                               class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition duration-200"
+                               placeholder="Confirm your password">
+                    </div>
+                    <p id="password-match" class="text-xs mt-1"></p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Role</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-id-badge text-gray-400"></i>
+                        </div>
+                        <select id="role" required
+                                class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition duration-200 bg-white">
+                            <option value="">Select your role</option>
+                            <option value="user">User</option>
+                            <option value="moderator">Moderator</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex items-center">
+                    <input id="terms" name="terms" type="checkbox" required
+                           class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded">
+                    <label for="terms" class="ml-2 block text-sm text-gray-900">
+                        I agree to the 
+                        <a href="#" class="text-purple-600 hover:text-purple-500 font-medium">Terms of Service</a> 
+                        and 
+                        <a href="#" class="text-purple-600 hover:text-purple-500 font-medium">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" id="registerBtn"
+                        class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition duration-200 transform hover:scale-105">
+                    <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                        <i class="fas fa-user-plus text-purple-500 group-hover:text-purple-400"></i>
+                    </span>
+                    Create Account
+                </button>
+            </form>
+
+            <!-- Login Link -->
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">
+                    Already have an account? 
+                    <button onclick="redirectToLogin()" 
+                            class="font-medium text-purple-600 hover:text-purple-500 transition duration-200">
+                        Sign in here
+                    </button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div id="alertModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white p-6 rounded-lg shadow-xl max-w-sm w-full mx-4">
+            <div class="flex items-center mb-4">
+                <div id="alertIcon" class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center mr-3">
+                    <i id="alertIconClass" class="text-xl"></i>
+                </div>
+                <div>
+                    <h3 id="alertTitle" class="text-lg font-medium"></h3>
+                </div>
+            </div>
+            <p id="alertMessage" class="text-gray-600 mb-4"></p>
+            <div class="flex justify-end">
+                <button onclick="closeAlert()" 
+                        class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition duration-200">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Show alert function
+        function showAlert(title, message, type = 'info') {
+            const modal = document.getElementById('alertModal');
+            const titleEl = document.getElementById('alertTitle');
+            const messageEl = document.getElementById('alertMessage');
+            const iconEl = document.getElementById('alertIcon');
+            const iconClassEl = document.getElementById('alertIconClass');
+            
+            titleEl.textContent = title;
+            messageEl.textContent = message;
+            
+            // Set icon and color based on type
+            if (type === 'success') {
+                iconEl.className = 'flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center mr-3 bg-green-100';
+                iconClassEl.className = 'fas fa-check text-xl text-green-600';
+            } else if (type === 'error') {
+                iconEl.className = 'flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center mr-3 bg-red-100';
+                iconClassEl.className = 'fas fa-times text-xl text-red-600';
+            } else {
+                iconEl.className = 'flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center mr-3 bg-blue-100';
+                iconClassEl.className = 'fas fa-info text-xl text-blue-600';
+            }
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Close alert function
+        function closeAlert() {
+            const modal = document.getElementById('alertModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Redirect to login page
+        function redirectToLogin() {
+            window.location.href = `${window.location.origin}${window.location.pathname}?page=login`;
+        }
+
+        // Password strength checker
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            let feedback = '';
+            
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            // Update strength bars
+            for (let i = 1; i <= 4; i++) {
+                const bar = document.getElementById(`strength-bar-${i}`);
+                if (i <= strength) {
+                    if (strength === 1) bar.className = 'h-1 w-full bg-red-500 rounded';
+                    else if (strength === 2) bar.className = 'h-1 w-full bg-yellow-500 rounded';
+                    else if (strength === 3) bar.className = 'h-1 w-full bg-blue-500 rounded';
+                    else if (strength === 4) bar.className = 'h-1 w-full bg-green-500 rounded';
+                } else {
+                    bar.className = 'h-1 w-full bg-gray-200 rounded';
+                }
+            }
+            
+            // Set feedback message
+            switch (strength) {
+                case 0:
+                    feedback = 'Very Weak';
+                    break;
+                case 1:
+                    feedback = 'Weak';
+                    break;
+                case 2:
+                    feedback = 'Fair';
+                    break;
+                case 3:
+                    feedback = 'Good';
+                    break;
+                case 4:
+                    feedback = 'Strong';
+                    break;
+            }
+            
+            document.getElementById('password-strength').textContent = feedback;
+            document.getElementById('password-strength').className = `text-xs mt-1 ${
+                strength === 1 ? 'text-red-500' :
+                strength === 2 ? 'text-yellow-500' :
+                strength === 3 ? 'text-blue-500' :
+                strength === 4 ? 'text-green-500' : 'text-gray-500'
+            }`;
+        }
+
+        // Check password match
+        function checkPasswordMatch() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const matchElement = document.getElementById('password-match');
+            
+            if (confirmPassword === '') {
+                matchElement.textContent = '';
+                return true;
+            }
+            
+            if (password === confirmPassword) {
+                matchElement.textContent = 'Passwords match';
+                matchElement.className = 'text-xs mt-1 text-green-500';
+                return true;
+            } else {
+                matchElement.textContent = 'Passwords do not match';
+                matchElement.className = 'text-xs mt-1 text-red-500';
+                return false;
+            }
+        }
+
+        // Event listeners
+        document.getElementById('password').addEventListener('input', function() {
+            checkPasswordStrength(this.value);
+            checkPasswordMatch();
+        });
+
+        document.getElementById('confirmPassword').addEventListener('input', checkPasswordMatch);
+
+        // Handle registration form submission
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const role = document.getElementById('role').value;
+            const terms = document.getElementById('terms').checked;
+            const registerBtn = document.getElementById('registerBtn');
+            
+            // Validation
+            if (!terms) {
+                showAlert('Terms Required', 'Please accept the terms and conditions to continue.', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showAlert('Password Mismatch', 'Passwords do not match. Please check and try again.', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showAlert('Weak Password', 'Password must be at least 6 characters long.', 'error');
+                return;
+            }
+            
+            // Show loading state
+            registerBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Creating account...';
+            registerBtn.disabled = true;
+            
+            // Prepare user data
+            const userData = {
+                name: name,
+                email: email,
+                password: password,
+                role: role
+            };
+            
+            // Call Google Apps Script function
+            google.script.run
+                .withSuccessHandler(handleRegisterSuccess)
+                .withFailureHandler(handleRegisterError)
+                .registerUser(userData);
+        });
+
+        // Handle successful registration
+        function handleRegisterSuccess(result) {
+            const registerBtn = document.getElementById('registerBtn');
+            registerBtn.innerHTML = '<span class="absolute left-0 inset-y-0 flex items-center pl-3"><i class="fas fa-user-plus text-purple-500 group-hover:text-purple-400"></i></span>Create Account';
+            registerBtn.disabled = false;
+            
+            if (result.success) {
+                showAlert('Registration Successful', 'Your account has been created! You can now sign in.', 'success');
+                
+                // Clear form
+                document.getElementById('registerForm').reset();
+                
+                // Reset password strength indicators
+                for (let i = 1; i <= 4; i++) {
+                    document.getElementById(`strength-bar-${i}`).className = 'h-1 w-full bg-gray-200 rounded';
+                }
+                document.getElementById('password-strength').textContent = 'Password strength will appear here';
+                document.getElementById('password-strength').className = 'text-xs mt-1 text-gray-500';
+                document.getElementById('password-match').textContent = '';
+                
+                // Redirect to login after delay
+                setTimeout(() => {
+                    redirectToLogin();
+                }, 3000);
+            } else {
+                showAlert('Registration Failed', result.message, 'error');
+            }
+        }
+
+        // Handle registration error
+        function handleRegisterError(error) {
+            const registerBtn = document.getElementById('registerBtn');
+            registerBtn.innerHTML = '<span class="absolute left-0 inset-y-0 flex items-center pl-3"><i class="fas fa-user-plus text-purple-500 group-hover:text-purple-400"></i></span>Create Account';
+            registerBtn.disabled = false;
+            
+            showAlert('Error', 'An error occurred during registration. Please try again.', 'error');
+        }
+
+        // Check if user is already logged in
+        window.addEventListener('load', function() {
+            const user = sessionStorage.getItem('user');
+            if (user) {
+                const userData = JSON.parse(user);
+                if (userData.role === 'admin') {
+                    window.location.href = `${window.location.origin}${window.location.pathname}?page=admin`;
+                } else {
+                    window.location.href = `${window.location.origin}${window.location.pathname}?page=dashboard`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+                    
